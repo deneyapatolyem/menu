@@ -16,7 +16,7 @@ window.NFC_MENU = {
   altBaslik: 'Kart, kablo ve bir fikirle başlayan robotik eğitim projemiz.',
   linkler: [
     { baslik: 'Tanıtım videosu', aciklama: 'Deneyap Atölyem’i 2 dakikada izle', url: 'video/deneyap-atolyem-tanitim.mp4', ikon: 'video', one: true },
-    { baslik: 'Web sitemiz', aciklama: 'Dersleri aç, devreyi ekranda kur', url: 'https://deneyapatolyem.github.io/', ikon: 'portal', one: true },
+    { baslik: 'Web sitemiz', aciklama: 'Dersleri aç, devreyi ekranda kur', url: 'https://deneyapatolyem.github.io/portal.html', ikon: 'portal', one: true },
     { baslik: 'Diğer projelerimiz', aciklama: 'Okulumuzun projeleri tek videoda', url: 'video/okulumuzun-projeleri.mp4', ikon: 'hepsi' },
     { baslik: 'Okulun Instagram hesabı', aciklama: '@shcmtal', url: 'https://www.instagram.com/shcmtal/', ikon: 'instagram' },
     { baslik: 'Kodlar ve kurulum', aciklama: 'Projenin GitHub sayfası', url: 'https://github.com/deneyapatolyem/deneyapatolyem.github.io', ikon: 'kod' }
