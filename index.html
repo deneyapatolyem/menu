@@ -42,22 +42,26 @@
   .hazir .ipucu { opacity: 1; }
   .cevrildi .ipucu { opacity: 0; }
 
-  /* ---- bantlar: kutu yok, ekran boyunca renk ---- */
-  .bantlar { position: relative; z-index: 2; display: grid; }
-  .bant { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 108px; padding: 18px 150px 20px 22px; color: #fff; background: var(--r); text-decoration: none; -webkit-tap-highlight-color: transparent; animation: gel .75s var(--cik) both; animation-delay: calc(90ms + var(--i) * 65ms); }
-  .bant:first-child { min-height: 142px; }
+  /* ---- düğmeler: kabarık durur, basınca içeri çöker ---- */
+  .bantlar { position: relative; z-index: 2; display: grid; gap: 20px; padding: 4px 14px 14px; }
+  .bant { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 134px; padding: 15px 136px 16px 18px; color: #fff; background: var(--r); border-radius: 22px; box-shadow: 0 8px 0 var(--k), 0 14px 18px -4px rgba(35, 24, 15, .3); text-decoration: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out, box-shadow .12s ease-out; animation: gel .75s var(--cik) backwards; animation-delay: calc(90ms + var(--i) * 65ms); }
+  a.bant:active { transform: translateY(7px); box-shadow: 0 1px 0 var(--k), 0 2px 4px rgba(35, 24, 15, .3); }
+  .bant.goster { animation: basildi .5s ease-out; }
+  @keyframes basildi { 35%, 50% { transform: translateY(7px); box-shadow: 0 1px 0 var(--k), 0 2px 4px rgba(35, 24, 15, .3); } }
   @keyframes gel { from { transform: translateY(420px); } }
-  .gece { --r: var(--gece); } .mavi { --r: var(--mavi); } .acikmavi { --r: var(--acikmavi); } .kirmizi { --r: var(--kirmizi); } .turuncu { --r: var(--turuncu); } .sari { --r: var(--sari); }
+  .gece { --r: var(--gece); --k: #0B0603; } .mavi { --r: var(--mavi); --k: #1B4180; } .acikmavi { --r: var(--acikmavi); --k: #2379A8; } .kirmizi { --r: var(--kirmizi); --k: #981525; } .turuncu { --r: var(--turuncu); --k: #B4620A; } .sari { --r: var(--sari); --k: #C2850A; }
   .bant.acikmavi, .bant.turuncu, .bant.sari { color: var(--gece); }
-  .ad { font-weight: 830; font-size: 26px; line-height: 1.02; letter-spacing: -.04em; }
-  .ne { margin-top: 6px; font-size: 14.5px; line-height: 1.3; }
-  .bant:focus-visible { outline: 4px solid currentColor; outline-offset: -8px; }
+  .ad { font-weight: 830; font-size: 24px; line-height: 1.02; letter-spacing: -.04em; }
+  .ne { margin-top: 5px; font-size: 14px; line-height: 1.3; }
+  .bas { display: inline-flex; align-items: center; gap: 7px; margin-top: 11px; padding: 7px 14px 7px 11px; border-radius: 99px; color: var(--gece); background: #fff; font-weight: 750; font-size: 14.5px; line-height: 1.15; }
+  .bas svg { width: 15px; height: 15px; flex: none; }
+  .bant:focus-visible { outline: 4px solid var(--gece); outline-offset: 4px; }
   .nesne { position: absolute; z-index: 1; pointer-events: none; transition: transform .22s var(--cik); }
   .nesne img { display: block; width: 100%; animation: otur .7s var(--cik) both; animation-delay: calc(330ms + var(--i) * 65ms); }
   @keyframes otur { from { transform: translateY(70px) rotate(24deg) scale(.5); opacity: 0; } }
   a.bant:active .nesne { transform: scale(.9) rotate(-5deg); }
   @media (hover: hover) and (pointer: fine) { a.bant:hover .nesne { transform: scale(1.07) rotate(4deg); } }
-  .led .nesne { right: 50px; bottom: -58px; width: 56px; }
+  .led .nesne { right: 44px; bottom: -64px; width: 56px; }
   .led .nesne img + img { position: absolute; inset: 0; opacity: 0; transition: opacity 90ms linear; }
   .led .nesne::before { content: ''; position: absolute; left: 50%; top: 24%; width: 330px; height: 330px; margin: -165px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 40, 60, .62), rgba(255, 30, 50, .2) 48%, rgba(255, 30, 50, 0)); opacity: 0; transition: opacity .3s; }
   .led.yandi .nesne::before, .led.yandi .nesne img + img { opacity: 1; }
@@ -72,7 +76,7 @@
   .disli .nesne { right: -66px; top: 50%; width: 178px; margin-top: -89px; }
   .disli .nesne img { animation: none; transform: rotate(var(--d, 0deg)); }
   .disli .nesne img + img { position: absolute; width: 43.5px; left: -35px; top: 67px; transform: rotate(calc(var(--d, 0deg) * -5 + 22.5deg)); }
-  .bant.yok { color: #5C4B3A; background: #F7EBDD; }
+  .bant.yok { color: #5C4B3A; background: #F7EBDD; box-shadow: none; border: 2px dashed #EAD3AE; }
   footer { position: relative; z-index: 2; padding: 22px 22px max(28px, env(safe-area-inset-bottom)); font-size: 13px; line-height: 1.45; color: var(--soluk-yazi); background: var(--krem); }
   footer p { max-width: 21rem; }
 
@@ -90,7 +94,7 @@
   .kapat:active { transform: scale(.95); }
   .kapat:focus-visible { outline: 4px solid var(--sari); outline-offset: 3px; }
 
-  @media (max-width: 350px) { .bant { padding-right: 122px; } .kart .nesne, .kabin .nesne, .kumanda .nesne { right: 6px; width: 96px; } .led .nesne { right: 30px; } .okul .nesne { right: 12px; width: 88px; margin-top: -44px; } .sahne { width: 440px; margin-left: -214px; bottom: -34px; } .ad { font-size: 23px; } .ust { height: 432px; } }
+  @media (max-width: 350px) { .bant.disli .nesne { right: -94px; } .bant { padding-right: 104px; } .kart .nesne, .kabin .nesne, .kumanda .nesne { right: 6px; width: 96px; } .led .nesne { right: 30px; } .okul .nesne { right: 12px; width: 88px; margin-top: -44px; } .sahne { width: 440px; margin-left: -214px; bottom: -34px; } .ad { font-size: 23px; } .ust { height: 432px; } }
 
   /* ---- geniş ekran: solda araç, sağda bantlar ---- */
   @media (min-width: 860px) {
@@ -100,16 +104,17 @@
     .sahne { width: min(66vw, 100vh); margin-left: calc(min(66vw, 100vh) * -.5); bottom: -7vh; }
     .tut { height: 56%; } .ipucu { right: 44px; bottom: 32px; font-size: 15px; }
     .sag { min-height: 100dvh; background: var(--krem); display: flex; flex-direction: column; }
-    .bantlar { flex: 1; } .bant { padding: 20px 260px 24px 48px; min-height: 124px; }
-    .ad { font-size: clamp(30px, 3.1vw, 46px); } .ne { font-size: 17px; }
+    .bantlar { flex: 1; gap: 20px; padding: 26px 34px 16px 12px; } .bant { padding: 12px 230px 14px 30px; min-height: 112px; border-radius: 26px; } .bas { margin-top: 9px; font-size: 15px; }
+    .ad { font-size: clamp(26px, 2.3vw, 40px); } .ne { font-size: 16px; }
     .led .nesne { right: 100px; } .kart .nesne, .kabin .nesne, .kumanda .nesne { right: 56px; width: 150px; } .kart .nesne { width: 132px; } .kumanda .nesne { width: 122px; right: 70px; } .okul .nesne { right: 71px; width: 120px; margin-top: -60px; }
     .disli .nesne { right: 4px; width: 216px; margin-top: -108px; } .disli .nesne img + img { width: 52.8px; left: -42px; top: 81.6px; }
-    footer { padding: 18px 48px 22px; } footer p { max-width: none; }
+    footer { padding: 6px 48px 20px 42px; } footer p { max-width: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     h1 i, .bant, .nesne img { animation: soluk .3s ease both; }
     .nesne { transition: none; }
     a.bant:active .nesne, a.bant:hover .nesne { transform: none; }
+    .bant.goster { animation: none; }
   }
   @keyframes soluk { from { opacity: 0; } }
 </style>
@@ -127,7 +132,7 @@
   <footer><p id="alt"></p></footer>
 </div>
 <dialog id="sinema" aria-label="Video"><div class="fon"></div><div class="cerceve"><video controls playsinline preload="none"></video></div><button class="kapat" type="button">Kapat</button></dialog>
-<script src="linkler.js?v=6"></script>
+<script src="linkler.js?v=7"></script>
 <script>
 (function () {
   var M = window.NFC_MENU || { linkler: [] }, $ = function (i) { return document.getElementById(i); };
@@ -141,12 +146,15 @@
   if (M.logo) $('logo').src = M.logo; else $('logo').remove();
   (M.baslik || '').split(' ').forEach(function (k) { var s = el('span'); s.appendChild(el('i', '', k + ' ')); $('baslik').appendChild(s); });
 
-  /* bantlar */
+  document.addEventListener('touchstart', function () {}, { passive: true }); /* iOS: :active çalışsın */
+
+  /* düğmeler */
   M.linkler.forEach(function (k, i) {
     var n = NESNE[k.nesne] ? k.nesne : 'kart', e = el(k.url ? 'a' : 'div', 'bant ' + (k.renk || 'mavi') + ' ' + n + (k.url ? '' : ' yok'));
     e.style.setProperty('--i', i);
     e.appendChild(el('span', 'ad', k.baslik));
     e.appendChild(el('span', 'ne', k.url ? k.aciklama || '' : 'Yakında'));
+    if (k.url) { var oyna = /\.mp4($|\?)/.test(k.url), b = el('span', 'bas'); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + (oyna ? '<path d="M4 2.2v11.6L13.6 8z" fill="currentColor"/>' : '<path d="M5 11 11.5 4.5M6 4h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>') + '</svg>'; b.appendChild(document.createTextNode(k.dugme || (oyna ? 'İzle' : 'Aç'))); e.appendChild(b); }
     var o = el('span', 'nesne'); NESNE[n].forEach(function (a) { var g = el('img'); g.alt = ''; g.src = a === 'okul' ? M.logo || 'logo.png' : '3b/' + a + '.webp'; o.appendChild(g); }); e.appendChild(o);
     if (k.url) {
       e.href = k.url; e.rel = 'noopener';
@@ -175,7 +183,7 @@
     for (var u = 0; u < 18; u++) { var g = DON[(n + u) % 36] || DON[(n - u + 36) % 36]; if (g) { bas(g); break; } }
     tut.setAttribute('aria-valuenow', n * 10); tut.setAttribute('aria-valuetext', n * 10 + ' derece');
   }
-  function bitti() { hazir = true; ust.classList.add('hazir'); aciBas(); ledYak(); kalan(); }
+  function bitti() { hazir = true; ust.classList.add('hazir'); aciBas(); ledYak(); kalan(); var ilk = document.querySelector('a.bant'); if (ilk && !AZ) ilk.classList.add('goster'); }
   var kalanBasladi = false;
   function kalan() {
     if (kalanBasladi) return; kalanBasladi = true;
@@ -216,13 +224,13 @@
   tut.addEventListener('keydown', function (o) { var y = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[o.key]; if (!y || !hazir) return; o.preventDefault(); aci += y; aciBas(); ust.classList.add('cevrildi'); });
 
   /* geçiş: bant ekranı kaplar, parçası ortaya büyür, sonra sayfa açılır */
-  function yerden(e) { var r = e.getBoundingClientRect(), a = Math.max(0, r.top), b = Math.max(0, innerHeight - r.bottom), s = Math.max(0, r.left), g = Math.max(0, document.documentElement.clientWidth - r.right); return 'inset(' + a + 'px ' + g + 'px ' + b + 'px ' + s + 'px)'; }
+  function yerden(e) { var r = e.getBoundingClientRect(), a = Math.max(0, r.top), b = Math.max(0, innerHeight - r.bottom), s = Math.max(0, r.left), g = Math.max(0, document.documentElement.clientWidth - r.right); return 'inset(' + a + 'px ' + g + 'px ' + b + 'px ' + s + 'px round 22px)'; }
   var kapla;
   function git(url, e) {
     if (AZ || !e.animate) { location.href = url; return; }
     if (kapla) return;
     kapla = el('div', 'kapla'); kapla.style.background = getComputedStyle(e).backgroundColor; document.body.appendChild(kapla);
-    kapla.animate([{ clipPath: yerden(e) }, { clipPath: 'inset(0px)' }], { duration: 440, easing: GIR, fill: 'both' });
+    kapla.animate([{ clipPath: yerden(e) }, { clipPath: 'inset(0px round 0px)' }], { duration: 440, easing: GIR, fill: 'both' });
     var a = e.querySelector('.nesne img'), r = a.getBoundingClientRect(), k = el('img'); k.src = a.src; k.alt = '';
     k.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px'; kapla.appendChild(k);
     var b = Math.min(innerWidth * .74, innerHeight * .5) / r.width;
@@ -242,7 +250,7 @@
     history.pushState({ video: 1 }, '');
     if (AZ) F.animate([{ opacity: 0 }, { opacity: 1 }], 200);
     else {
-      F.animate([{ clipPath: yerden(e) }, { clipPath: 'inset(0px)' }], { duration: 440, easing: GIR });
+      F.animate([{ clipPath: yerden(e) }, { clipPath: 'inset(0px round 0px)' }], { duration: 440, easing: GIR });
       C.animate([{ transform: ORTA + 'translateY(60vh) rotate(4deg)' }, { transform: ORTA + 'translateY(0) rotate(0deg)' }], { duration: 620, delay: 160, easing: CIK, fill: 'backwards' });
     }
     var p = V.play(); if (p) p.catch(function () {});
@@ -251,7 +259,7 @@
     if (!D.open || kapaniyor) return; kapaniyor = true; V.pause();
     if (document.fullscreenElement) document.exitFullscreen();
     var b = AZ ? C.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }) : C.animate([{ transform: ORTA + 'translateY(0)' }, { transform: ORTA + 'translateY(110vh)' }], { duration: 300, easing: 'cubic-bezier(.6, 0, 1, .5)', fill: 'forwards' });
-    var a = F.animate(AZ ? [{ opacity: 1 }, { opacity: 0 }] : [{ clipPath: 'inset(0px)' }, { clipPath: yerden(kaynak) }], { duration: AZ ? 160 : 380, delay: AZ ? 0 : 120, easing: GIR, fill: 'forwards' });
+    var a = F.animate(AZ ? [{ opacity: 1 }, { opacity: 0 }] : [{ clipPath: 'inset(0px round 0px)' }, { clipPath: yerden(kaynak) }], { duration: AZ ? 160 : 380, delay: AZ ? 0 : 120, easing: GIR, fill: 'forwards' });
     a.onfinish = function () { D.close(); a.cancel(); b.cancel(); V.removeAttribute('src'); V.load(); };
   }
   function iste() { if (history.state && history.state.video) history.back(); else kapa(); }
