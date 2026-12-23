@@ -4,12 +4,11 @@
    Alanlar:
      baslik   : görünen ad (kısa)
      aciklama : bir satır
-     url      : tam adres. Boş ("") bırakılırsa satır "Yakında" diye soluk görünür.
+     url      : tam adres. Boş ("") bırakılırsa bant "Yakında" diye görünür, tıklanmaz.
                 .mp4 ile biterse video menünün içinde açılır.
-     ikon     : video | portal | kod | kit | takim | okul | instagram | hepsi
-     renk     : kirmizi | mavi | yesil | pembe | koyu
-     gorsel   : isteğe bağlı küçük resim (gorsel/ klasöründen)
-     one      : true ise resimli büyük kart olur (gorsel de gerekir)
+     nesne    : banttaki 3B parça: led | kart | disli | kabin | kumanda | okul (okulun logosu)
+     renk     : gece | mavi | acikmavi | kirmizi | turuncu | sari (sitenin renkleri)
+     kapak    : (yalnız video) oynatıcı açılırken görünen resim
 */
 window.NFC_MENU = {
   okul: 'Şehit Hasan Çoban Mesleki ve Teknik Anadolu Lisesi',
@@ -17,14 +16,11 @@ window.NFC_MENU = {
   logo: 'logo.png',
   baslik: 'Deneyap Atölyem',
   altBaslik: 'Kart, kablo ve bir fikirle başlayan robotik eğitim projemiz.',
-  // Başlığın altında sırayla değişen yazılar: "Kendi ellerinle ..."
-  sabitYazi: 'Kendi ellerinle',
-  donenYazilar: ['ışık yak', 'motor döndür', 'araba sür', 'kod yaz'],
   linkler: [
-    { baslik: 'Tanıtım videosu', aciklama: 'Deneyap Atölyem’i 2 dakikada izle', url: 'video/deneyap-atolyem-tanitim.mp4', ikon: 'video', renk: 'kirmizi', gorsel: 'gorsel/tanitim.webp', one: true },
-    { baslik: 'Web sitemiz', aciklama: 'Dersleri aç, devreyi ekranda kur', url: 'https://deneyapatolyem.github.io/portal.html', ikon: 'portal', renk: 'mavi' },
-    { baslik: 'Diğer projelerimiz', aciklama: 'Kendi kendine giden araba', url: 'video/okulumuzun-projeleri.mp4', ikon: 'hepsi', renk: 'yesil', gorsel: 'gorsel/projeler.webp' },
-    { baslik: 'Okulun Instagram hesabı', aciklama: '@shcmtal hesabını takip et', url: 'https://www.instagram.com/shcmtal/', ikon: 'instagram', renk: 'pembe' },
-    { baslik: 'Kodlar ve kurulum', aciklama: 'Kodlarımız açık, sen de incele', url: 'https://github.com/deneyapatolyem/deneyapatolyem.github.io', ikon: 'kod', renk: 'koyu' }
+    { baslik: 'Tanıtım videosu', aciklama: 'Projemizi 80 saniyede izle', url: 'video/deneyap-atolyem-tanitim-v5.mp4', nesne: 'led', renk: 'gece', kapak: 'gorsel/tanitim-v5.webp' },
+    { baslik: 'Web sitemiz', aciklama: 'Dersleri aç, devreyi ekranda kur', url: 'https://deneyapatolyem.github.io/portal.html', nesne: 'kart', renk: 'mavi' },
+    { baslik: 'Diğer projelerimiz', aciklama: 'Otonom aracımızı izle', url: 'video/okulumuzun-projeleri.mp4', nesne: 'disli', renk: 'acikmavi', kapak: 'gorsel/projeler.webp' },
+    { baslik: 'Okulun Instagram’ı', aciklama: '@shcmtal hesabını takip et', url: 'https://www.instagram.com/shcmtal/', nesne: 'okul', renk: 'kirmizi' },
+    { baslik: 'Kodlar ve kurulum', aciklama: 'Kodlarımız açık, sen de incele', url: 'https://github.com/deneyapatolyem/deneyapatolyem.github.io', nesne: 'kumanda', renk: 'sari' }
   ]
 };
