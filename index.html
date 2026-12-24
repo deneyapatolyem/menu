@@ -231,13 +231,25 @@
     if (kapla) return;
     kapla = el('div', 'kapla'); kapla.style.background = getComputedStyle(e).backgroundColor; document.body.appendChild(kapla);
     kapla.animate([{ clipPath: yerden(e) }, { clipPath: 'inset(0px round 0px)' }], { duration: 440, easing: GIR, fill: 'both' });
+    var site = /\/portal\.html/.test(url);   // sitenin girişi krem zeminde başlar: bant açılırken kreme döner
+    if (site) kapla.animate([{ backgroundColor: getComputedStyle(e).backgroundColor }, { backgroundColor: '#FFF8F0' }], { duration: 380, delay: 180, easing: 'ease-in-out', fill: 'both' });
     var a = e.querySelector('.nesne img'), r = a.getBoundingClientRect(), k = el('img'); k.src = a.src; k.alt = '';
     k.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px'; kapla.appendChild(k);
     var b = Math.min(innerWidth * .74, innerHeight * .5) / r.width;
     k.animate([{ transform: 'none' }, { transform: 'translate(' + (innerWidth / 2 - r.left - r.width / 2) + 'px,' + (innerHeight / 2 - r.top - r.height / 2) + 'px) scale(' + b + ') rotate(-8deg)' }], { duration: 520, easing: GIR, fill: 'both' });
-    setTimeout(function () { location.href = url; }, 500);
+    setTimeout(function () { location.href = url; }, site ? 580 : 500);
     setTimeout(kaldir, 7000);
   }
+  /* Site girişinin filmi, sayfası ve kodları önceden insin: "Web sitemiz"e basınca kart durup beklemeden film başlar
+     (web_v1 assets/js/giris-gosterisi.js). Kodların listesi portal.html'in kendisinden okunur, burada yazılmaz. */
+  if (/^http/.test(location.protocol) && !AZ) addEventListener('load', function () { setTimeout(function () {
+    function indir(y) { var l = el('link'); l.rel = 'prefetch'; l.href = y; document.head.appendChild(l); }
+    ['gosteri-' + (innerWidth > innerHeight ? 'yatay' : 'dik') + '.mp4', 'gosteri-kart.webp'].forEach(function (a) { indir('/assets/img/giris/' + a); });
+    if (window.fetch) fetch('/portal.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html');
+      [].forEach.call(d.querySelectorAll('script[src], link[rel="stylesheet"]'), function (x) { var y = x.getAttribute('src') || x.getAttribute('href'); indir(/^(https?:)?\/\//.test(y) ? y : '/' + y.replace(/^\.?\//, '')); });
+    }).catch(function () {});
+  }, 2500); });
   function kaldir() { if (kapla) { kapla.remove(); kapla = null; } }
   addEventListener('pageshow', function (o) { if (o.persisted) kaldir(); });
 
